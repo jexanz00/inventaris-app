@@ -20,6 +20,9 @@
         <a href="<?= App::BASE_URL ?>/kategori" class="flex items-center px-3 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-800 hover:text-white transition">
             Kategori
         </a>
+        <a href="<?= App::BASE_URL ?>/laporan" class="flex items-center px-3 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-800 hover:text-white transition">
+            Laporan & Ekspor
+        </a>
         <?php endif; ?>
 
         <a href="<?= App::BASE_URL ?>/transaksi" class="flex items-center px-3 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-800 hover:text-white transition">

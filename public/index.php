@@ -11,6 +11,7 @@ use App\Modules\Dashboard\Controllers\DashboardController;
 use App\Modules\Barang\Controllers\BarangController;
 use App\Modules\Kategori\Controllers\KategoriController;
 use App\Modules\Transaksi\Controllers\TransaksiController;
+use App\Modules\Laporan\Controllers\LaporanController;
 
 Session::start();
 
@@ -44,5 +45,10 @@ $router->post('/kategori/delete/{id}', [KategoriController::class, 'delete']);
 $router->get('/transaksi', [TransaksiController::class, 'index']);
 $router->get('/transaksi/create', [TransaksiController::class, 'create']);
 $router->post('/transaksi/store', [TransaksiController::class, 'store']);
+
+// Routes Laporan
+$router->get('/laporan', [LaporanController::class, 'index']);
+$router->get('/laporan/export-mutasi', [LaporanController::class, 'exportMutasiCsv']);
+$router->get('/laporan/export-stok', [LaporanController::class, 'exportStokOpnameCsv']);
 
 $router->dispatch($_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);
