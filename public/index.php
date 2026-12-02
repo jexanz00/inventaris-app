@@ -51,4 +51,8 @@ $router->get('/laporan', [LaporanController::class, 'index']);
 $router->get('/laporan/export-mutasi', [LaporanController::class, 'exportMutasiCsv']);
 $router->get('/laporan/export-stok', [LaporanController::class, 'exportStokOpnameCsv']);
 
+// Route Cetak Laporan & Bukti Transaksi
+$router->get('/laporan/print-mutasi', [LaporanController::class, 'printMutasi']);
+$router->get('/transaksi/print/{id}', [TransaksiController::class, 'printBukti']);
+
 $router->dispatch($_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);

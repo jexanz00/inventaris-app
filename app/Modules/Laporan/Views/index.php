@@ -51,6 +51,10 @@ $exportMutasiQuery = http_build_query([
                 class="inline-flex items-center px-4 py-2 text-sm font-medium bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">
                 Ekspor Posisi Stok (CSV)
             </a>
+            <a href="<?= App::BASE_URL ?>/laporan/print-mutasi?<?= $exportMutasiQuery ?>" target="_blank"
+                class="inline-flex items-center px-4 py-2 text-sm font-medium bg-slate-800 text-white rounded-lg hover:bg-slate-700 transition">
+                Cetak Laporan
+            </a>
         </div>
     </div>
 </div>

@@ -138,4 +138,21 @@ final class TransaksiModel
             throw $e;
         }
     }
+
+    public function findById(int $id): ?array
+    {
+        $stmt = $this->db->prepare(
+            'SELECT t.*, b.kode_barang, b.nama_barang, b.satuan, b.lokasi_rak,
+                    k.nama_kategori, u.nama_lengkap AS operator, u.role AS operator_role
+             FROM transaksi_stok t
+             INNER JOIN barang b ON t.barang_id = b.id
+             INNER JOIN kategori k ON b.kategori_id = k.id
+             INNER JOIN users u ON t.user_id = u.id
+             WHERE t.id = :id LIMIT 1'
+        );
+        $stmt->execute(['id' => $id]);
+        $result = $stmt->fetch();
+
+        return $result ?: null;
+    }
 }

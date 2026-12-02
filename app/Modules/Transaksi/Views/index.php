@@ -61,6 +61,7 @@
                     <th class="py-3.5 px-4 text-center">Mutasi Saldo</th>
                     <th class="py-3.5 px-4">Keterangan</th>
                     <th class="py-3.5 px-4">Operator</th>
+                    <th class="py-3.5 px-4 text-center">Bukti</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-200 text-sm">
@@ -100,6 +101,12 @@
                             </td>
                             <td class="py-3.5 px-4 text-xs text-slate-600">
                                 <?= View::escape($item['operator']) ?>
+                            </td>
+                            <td class="py-3.5 px-4 text-center">
+                                <a href="<?= App::BASE_URL ?>/transaksi/print/<?= (int) $item['id'] ?>" target="_blank"
+                                    class="inline-flex items-center px-2.5 py-1 text-xs font-medium text-slate-700 bg-slate-100 rounded hover:bg-slate-200 transition">
+                                    Cetak
+                                </a>
                             </td>
                         </tr>
                     <?php endforeach; ?>

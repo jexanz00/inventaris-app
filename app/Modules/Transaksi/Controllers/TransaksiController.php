@@ -96,4 +96,18 @@ final class TransaksiController extends Controller
             $this->redirect('/transaksi/create');
         }
     }
+
+    public function printBukti(string $id): void
+    {
+        $transaksi = $this->model->findById((int) $id);
+        if ($transaksi === null) {
+            Session::flash('error', 'Data transaksi tidak ditemukan.');
+            $this->redirect('/transaksi');
+        }
+
+        $this->view('Transaksi/print_bukti', [
+            'title' => 'Bukti Transaksi ' . $transaksi['kode_transaksi'],
+            'trx' => $transaksi,
+        ], 'print');
+    }
 }

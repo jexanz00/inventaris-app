@@ -147,4 +147,18 @@ final class LaporanController extends Controller
         fclose($output);
         exit;
     }
+
+    public function printMutasi(): void
+    {
+        [$startDate, $endDate, $tipe] = $this->resolveFilter();
+
+        $this->view('Laporan/print_mutasi', [
+            'title' => "Laporan Mutasi Stok ({$startDate} s/d {$endDate})",
+            'startDate' => $startDate,
+            'endDate' => $endDate,
+            'selectedTipe' => $tipe,
+            'summary' => $this->model->getSummaryMutasi($startDate, $endDate),
+            'mutasiList' => $this->model->getMutasiStok($startDate, $endDate, $tipe),
+        ], 'print');
+    }   
 }
