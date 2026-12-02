@@ -1,0 +1,8 @@
+# Dependencies
+node_modules/
+vendor/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
