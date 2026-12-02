@@ -12,6 +12,7 @@ use App\Modules\Barang\Controllers\BarangController;
 use App\Modules\Kategori\Controllers\KategoriController;
 use App\Modules\Transaksi\Controllers\TransaksiController;
 use App\Modules\Laporan\Controllers\LaporanController;
+use App\Modules\Users\Controllers\UserController;
 
 Session::start();
 
@@ -54,5 +55,13 @@ $router->get('/laporan/export-stok', [LaporanController::class, 'exportStokOpnam
 // Route Cetak Laporan & Bukti Transaksi
 $router->get('/laporan/print-mutasi', [LaporanController::class, 'printMutasi']);
 $router->get('/transaksi/print/{id}', [TransaksiController::class, 'printBukti']);
+
+// Routes Manajemen Pengguna (Superadmin Only)
+$router->get('/users', [UserController::class, 'index']);
+$router->get('/users/create', [UserController::class, 'create']);
+$router->post('/users/store', [UserController::class, 'store']);
+$router->get('/users/edit/{id}', [UserController::class, 'edit']);
+$router->post('/users/update/{id}', [UserController::class, 'update']);
+$router->post('/users/toggle-status/{id}', [UserController::class, 'toggleStatus']);
 
 $router->dispatch($_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);
