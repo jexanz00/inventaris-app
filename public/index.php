@@ -10,6 +10,7 @@ use App\Modules\Auth\Controllers\AuthController;
 use App\Modules\Dashboard\Controllers\DashboardController;
 use App\Modules\Barang\Controllers\BarangController;
 use App\Modules\Kategori\Controllers\KategoriController;
+use App\Modules\Transaksi\Controllers\TransaksiController;
 
 Session::start();
 
@@ -38,5 +39,10 @@ $router->post('/kategori/store', [KategoriController::class, 'store']);
 $router->get('/kategori/edit/{id}', [KategoriController::class, 'edit']);
 $router->post('/kategori/update/{id}', [KategoriController::class, 'update']);
 $router->post('/kategori/delete/{id}', [KategoriController::class, 'delete']);
+
+// Routes Transaksi Stok
+$router->get('/transaksi', [TransaksiController::class, 'index']);
+$router->get('/transaksi/create', [TransaksiController::class, 'create']);
+$router->post('/transaksi/store', [TransaksiController::class, 'store']);
 
 $router->dispatch($_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);
