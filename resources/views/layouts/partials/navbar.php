@@ -1,4 +1,7 @@
-<?php use App\Core\View; ?>
+<?php use App\Config\App; use App\Core\Auth; use App\Core\Csrf; use App\Core\View; ?>
+
+<?php $currentUser = Auth::user(); ?>
+
 <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 shrink-0">
     <div class="flex items-center gap-4">
         <button id="openSidebar" class="lg:hidden text-slate-500 hover:text-slate-700 focus:outline-none">
@@ -8,9 +11,17 @@
     </div>
 
     <div class="flex items-center gap-4">
-        <span class="text-sm text-slate-600">Administrator</span>
-        <div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center font-semibold text-sm">
-            A
+        <div class="text-right hidden sm:block">
+            <p class="text-sm font-medium text-slate-800"><?= View::escape($currentUser['nama_lengkap'] ?? 'Guest') ?></p>
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">
+                <?= View::escape($currentUser['role'] ?? '') ?>
+            </span>
         </div>
+        <form action="<?= App::BASE_URL ?>/logout" method="POST">
+            <?= Csrf::field() ?>
+            <button type="submit" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+                Keluar
+            </button>
+        </form>
     </div>
 </header>
