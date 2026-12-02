@@ -1,6 +1,7 @@
 # Dependencies
 node_modules/
 vendor/
+/public/assets/css/app.css
 
 # OS & Editor
 .DS_Store
