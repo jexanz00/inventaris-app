@@ -9,6 +9,7 @@ use App\Core\Session;
 use App\Modules\Auth\Controllers\AuthController;
 use App\Modules\Dashboard\Controllers\DashboardController;
 use App\Modules\Barang\Controllers\BarangController;
+use App\Modules\Kategori\Controllers\KategoriController;
 
 Session::start();
 
@@ -22,12 +23,20 @@ $router->post('/logout', [AuthController::class, 'logout']);
 // Routes Terproteksi
 $router->get('/', [DashboardController::class, 'index']);
 
-// Routes Modul Barang
+// Routes Barang
 $router->get('/barang', [BarangController::class, 'index']);
 $router->get('/barang/create', [BarangController::class, 'create']);
 $router->post('/barang/store', [BarangController::class, 'store']);
 $router->get('/barang/edit/{id}', [BarangController::class, 'edit']);
 $router->post('/barang/update/{id}', [BarangController::class, 'update']);
 $router->post('/barang/delete/{id}', [BarangController::class, 'delete']);
+
+// Routes Kategori
+$router->get('/kategori', [KategoriController::class, 'index']);
+$router->get('/kategori/create', [KategoriController::class, 'create']);
+$router->post('/kategori/store', [KategoriController::class, 'store']);
+$router->get('/kategori/edit/{id}', [KategoriController::class, 'edit']);
+$router->post('/kategori/update/{id}', [KategoriController::class, 'update']);
+$router->post('/kategori/delete/{id}', [KategoriController::class, 'delete']);
 
 $router->dispatch($_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);
