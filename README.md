@@ -54,7 +54,7 @@ inventaris-app/
 │   ├── css/                # Sumber konfigurasi Tailwind CSS v4 (input.css)
 │   └── views/              # Master layout (main, auth, print), partials & halaman error HTTP
 └── composer.json
-
+```
 
 ## Panduan Instalasi & Menjalankan Proyek
 
@@ -83,8 +83,6 @@ npx @tailwindcss/cli -i ./resources/css/input.css -o ./public/assets/css/app.css
 npx @tailwindcss/cli -i ./resources/css/input.css -o ./public/assets/css/app.css --minify
 ```
 *(Catatan: Jika Anda menggunakan `npx tailwindcss ...` tanpa `@tailwindcss/cli` dan berjalan lancar, silakan gunakan perintah tersebut sesuai yang terpasang di `package.json` Anda).*
-
-```
 
 ### 4. Jalankan Aplikasi
 Arahkan *Document Root* web server (Apache/Nginx/Laragon) ke folder `public/`, lalu akses melalui browser.
