@@ -41,10 +41,16 @@
         </form>
 
         <?php if (Auth::hasRole('superadmin', 'admin')): ?>
-            <a href="<?= App::BASE_URL ?>/barang/create"
-                class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition shrink-0">
-                + Tambah Barang
-            </a>
+            <div class="flex items-center gap-2.5 shrink-0">
+                <a href="<?= App::BASE_URL ?>/barang/import"
+                    class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-slate-100 text-slate-700 border border-slate-300 rounded-lg hover:bg-slate-200 transition">
+                    Impor CSV
+                </a>
+                <a href="<?= App::BASE_URL ?>/barang/create"
+                    class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">
+                    + Tambah Barang
+                </a>
+            </div>
         <?php endif; ?>
     </div>
 

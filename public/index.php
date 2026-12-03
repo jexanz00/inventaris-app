@@ -74,4 +74,9 @@ $router->post('/profile/password', [ProfileController::class, 'updatePassword'])
 $router->get('/transaksi/opname', [TransaksiController::class, 'opname']);
 $router->post('/transaksi/opname/store', [TransaksiController::class, 'storeOpname']);
 
+// Routes Impor Massal Barang
+$router->get('/barang/import', [BarangController::class, 'import']);
+$router->get('/barang/import/template', [BarangController::class, 'downloadTemplate']);
+$router->post('/barang/import', [BarangController::class, 'processImport']);
+
 $router->dispatch($_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);

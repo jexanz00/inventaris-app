@@ -170,4 +170,65 @@ final class BarangModel
         $stmt = $this->db->prepare('DELETE FROM barang WHERE id = :id');
         return $stmt->execute(['id' => $id]);
     }
+
+    public function getKategoriMapByKode(): array
+    {
+        $stmt = $this->db->query('SELECT id, UPPER(kode_kategori) AS kode FROM kategori');
+        $map = [];
+        foreach ($stmt->fetchAll() as $row) {
+            $map[$row['kode']] = (int) $row['id'];
+        }
+        return $map;
+    }
+
+    public function getExistingKodeSet(): array
+    {
+        $stmt = $this->db->query('SELECT UPPER(kode_barang) FROM barang');
+        return array_flip($stmt->fetchAll(PDO::FETCH_COLUMN));
+    }
+
+    /**
+     * Menyimpan banyak baris barang sekaligus secara atomik (All-or-Nothing).
+     */
+    public function bulkInsert(array $rows): int
+    {
+        if (empty($rows)) {
+            return 0;
+        }
+
+        $this->db->beginTransaction();
+
+        try {
+            $stmt = $this->db->prepare(
+                'INSERT INTO barang 
+                 (kategori_id, kode_barang, nama_barang, satuan, stok, stok_minimum, harga_satuan, lokasi_rak, created_by)
+                 VALUES 
+                 (:kategori_id, :kode_barang, :nama_barang, :satuan, :stok, :stok_minimum, :harga_satuan, :lokasi_rak, :created_by)'
+            );
+
+            $inserted = 0;
+            foreach ($rows as $row) {
+                $stmt->execute([
+                    'kategori_id' => $row['kategori_id'],
+                    'kode_barang' => $row['kode_barang'],
+                    'nama_barang' => $row['nama_barang'],
+                    'satuan' => $row['satuan'],
+                    'stok' => $row['stok'],
+                    'stok_minimum' => $row['stok_minimum'],
+                    'harga_satuan' => $row['harga_satuan'],
+                    'lokasi_rak' => $row['lokasi_rak'],
+                    'created_by' => $row['created_by'],
+                ]);
+                $inserted++;
+            }
+
+            $this->db->commit();
+            return $inserted;
+        } catch (\Throwable $e) {
+            if ($this->db->inTransaction()) {
+                $this->db->rollBack();
+            }
+            throw $e;
+        }
+    }
 }
