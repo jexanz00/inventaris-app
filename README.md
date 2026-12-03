@@ -1,4 +1,4 @@
-# InventarisApp — Sistem Manajemen Inventaris Gudang
+# Inventaris Sederhana  — Sistem Manajemen Inventaris Gudang
 
 Aplikasi web manajemen inventaris barang berbasis **PHP 8.5 murni** dengan arsitektur **Modular MVC**, keamanan sesi & RBAC berstandar produksi menggunakan **Tailwind CSS v4**. Dirancang tanpa ketergantungan framework berat maupun runtime Node.js (*zero-dependency overhead*) sehingga ringan.
 
