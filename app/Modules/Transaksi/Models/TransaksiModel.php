@@ -187,4 +187,98 @@ final class TransaksiModel
 
         return $result ?: null;
     }
+
+    /**
+     * Menyelaraskan stok sistem dengan hasil hitung fisik gudang (Stock Opname).
+     *
+     * @throws RuntimeException jika stok sistem sudah sama dengan fisik atau barang tidak ditemukan.
+     */
+    public function recordOpname(array $data): array
+    {
+        $this->db->beginTransaction();
+
+        try {
+            $stmtLock = $this->db->prepare(
+                'SELECT id, kode_barang, nama_barang, satuan, stok FROM barang WHERE id = :id FOR UPDATE'
+            );
+            $stmtLock->execute(['id' => $data['barang_id']]);
+            $barang = $stmtLock->fetch();
+
+            if (!$barang) {
+                throw new RuntimeException('Data barang tidak ditemukan.');
+            }
+
+            $stokSistem = (int) $barang['stok'];
+            $stokFisik = (int) $data['stok_fisik'];
+            $selisih = $stokFisik - $stokSistem;
+
+            if ($selisih === 0) {
+                throw new RuntimeException(
+                    "Tidak ada selisih untuk '{$barang['nama_barang']}'. Stok fisik sudah sesuai dengan sistem ({$stokSistem} {$barang['satuan']})."
+                );
+            }
+
+            $tipe = $selisih > 0 ? 'masuk' : 'keluar';
+            $jumlahPenyesuaian = abs($selisih);
+            $kodeTransaksi = $this->generateKodeOpname();
+
+            $alasan = trim((string) ($data['alasan'] ?? ''));
+            $keteranganFormatted = sprintf(
+                '[STOCK OPNAME - %s] Sistem: %d, Fisik: %d.%s',
+                strtoupper($data['kategori_selisih']),
+                $stokSistem,
+                $stokFisik,
+                $alasan !== '' ? ' Catatan: ' . $alasan : ''
+            );
+
+            // 1. Perbarui saldo stok master barang agar sama dengan stok fisik
+            $stmtUpdate = $this->db->prepare(
+                'UPDATE barang SET stok = :stok_fisik WHERE id = :id'
+            );
+            $stmtUpdate->execute([
+                'stok_fisik' => $stokFisik,
+                'id' => $data['barang_id'],
+            ]);
+
+            // 2. Catat jejak penyesuaian ke buku besar transaksi_stok
+            $stmtInsert = $this->db->prepare(
+                'INSERT INTO transaksi_stok
+                 (kode_transaksi, barang_id, user_id, tipe, jumlah, stok_sebelum, stok_sesudah, keterangan, tanggal_transaksi)
+                 VALUES
+                 (:kode_transaksi, :barang_id, :user_id, :tipe, :jumlah, :stok_sebelum, :stok_sesudah, :keterangan, :tanggal_transaksi)'
+            );
+            $stmtInsert->execute([
+                'kode_transaksi' => $kodeTransaksi,
+                'barang_id' => $data['barang_id'],
+                'user_id' => $data['user_id'],
+                'tipe' => $tipe,
+                'jumlah' => $jumlahPenyesuaian,
+                'stok_sebelum' => $stokSistem,
+                'stok_sesudah' => $stokFisik,
+                'keterangan' => mb_substr($keteranganFormatted, 0, 255),
+                'tanggal_transaksi' => $data['tanggal_transaksi'],
+            ]);
+
+            $this->db->commit();
+
+            return [
+                'kode_transaksi' => $kodeTransaksi,
+                'nama_barang' => $barang['nama_barang'],
+                'satuan' => $barang['satuan'],
+                'stok_sebelum' => $stokSistem,
+                'stok_sesudah' => $stokFisik,
+                'selisih' => $selisih,
+            ];
+        } catch (Throwable $e) {
+            if ($this->db->inTransaction()) {
+                $this->db->rollBack();
+            }
+            throw $e;
+        }
+    }
+
+    private function generateKodeOpname(): string
+    {
+        return sprintf('OPN-%s-%s', date('Ymd'), strtoupper(bin2hex(random_bytes(3))));
+    }
 }

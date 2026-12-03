@@ -115,4 +115,63 @@ final class TransaksiController extends Controller
             'trx' => $transaksi,
         ], 'print');
     }
+
+    public function opname(): void
+    {
+        Auth::requireRole('superadmin', 'admin');
+
+        $barangs = $this->model->getAllBarang();
+        if (empty($barangs)) {
+            Session::flash('error', 'Data master barang masih kosong.');
+            $this->redirect('/transaksi');
+        }
+
+        $this->view('Transaksi/opname', [
+            'title' => 'Stock Opname / Penyesuaian Stok',
+            'barangs' => $barangs,
+            'error' => Session::flash('error'),
+        ]);
+    }
+
+    public function storeOpname(): void
+    {
+        Auth::requireRole('superadmin', 'admin');
+        $this->verifyCsrf();
+
+        $barangId = (int) ($_POST['barang_id'] ?? 0);
+        $stokFisikRaw = trim((string) ($_POST['stok_fisik'] ?? ''));
+        $kategoriSelisih = trim((string) ($_POST['kategori_selisih'] ?? ''));
+        $alasan = trim((string) ($_POST['alasan'] ?? ''));
+
+        $allowedKategori = ['hitung_ulang', 'barang_rusak', 'kedaluwarsa', 'hilang', 'lainnya'];
+
+        if ($barangId <= 0 || $stokFisikRaw === '' || !ctype_digit($stokFisikRaw) || !in_array($kategoriSelisih, $allowedKategori, true)) {
+            Session::flash('error', 'Pilih barang, masukkan jumlah stok fisik valid (minimal 0), dan pilih penyebab selisih.');
+            $this->redirect('/transaksi/opname');
+        }
+
+        try {
+            $result = $this->model->recordOpname([
+                'barang_id' => $barangId,
+                'stok_fisik' => (int) $stokFisikRaw,
+                'kategori_selisih' => $kategoriSelisih,
+                'alasan' => $alasan,
+                'user_id' => Auth::id(),
+                'tanggal_transaksi' => date('Y-m-d H:i:s'),
+            ]);
+
+            $tanda = $result['selisih'] > 0 ? '+' : '';
+            Session::flash(
+                'success',
+                "Stock Opname ({$result['kode_transaksi']}) berhasil: {$result['nama_barang']} disesuaikan dari {$result['stok_sebelum']} menjadi {$result['stok_sesudah']} {$result['satuan']} ({$tanda}{$result['selisih']})."
+            );
+            $this->redirect('/transaksi');
+        } catch (RuntimeException $e) {
+            Session::flash('error', $e->getMessage());
+            $this->redirect('/transaksi/opname');
+        } catch (Throwable $e) {
+            Session::flash('error', 'Terjadi kesalahan sistem saat memproses Stock Opname.');
+            $this->redirect('/transaksi/opname');
+        }
+    }
 }

@@ -46,6 +46,12 @@
                 class="inline-flex items-center px-3.5 py-2 text-sm font-medium bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition">
                 - Stok Keluar
             </a>
+            <?php if (\App\Core\Auth::hasRole('superadmin', 'admin')): ?>
+                <a href="<?= App::BASE_URL ?>/transaksi/opname"
+                    class="inline-flex items-center px-3.5 py-2 text-sm font-medium bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">
+                    Stock Opname
+                </a>
+            <?php endif; ?>
         </div>
     </div>
 

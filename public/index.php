@@ -70,4 +70,8 @@ $router->get('/profile', [ProfileController::class, 'index']);
 $router->post('/profile/update', [ProfileController::class, 'updateProfile']);
 $router->post('/profile/password', [ProfileController::class, 'updatePassword']);
 
+// Routes Stock Opname
+$router->get('/transaksi/opname', [TransaksiController::class, 'opname']);
+$router->post('/transaksi/opname/store', [TransaksiController::class, 'storeOpname']);
+
 $router->dispatch($_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);
