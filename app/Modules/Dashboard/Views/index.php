@@ -32,6 +32,28 @@
     </div>
 </div>
 
+<!-- Grafik Tren Pergerakan Stok 6 Bulan Terakhir -->
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm mb-6">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+        <div>
+            <h2 class="text-sm font-semibold text-slate-900">Tren Pergerakan Stok (6 Bulan Terakhir)</h2>
+            <p class="text-xs text-slate-500">Perbandingan volume unit masuk dan unit keluar per bulan</p>
+        </div>
+        <div class="flex items-center gap-4 text-xs font-medium">
+            <span class="inline-flex items-center gap-1.5 text-slate-700">
+                <span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span> Stok Masuk
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-slate-700">
+                <span class="w-3 h-3 rounded-sm bg-amber-500 inline-block"></span> Stok Keluar
+            </span>
+        </div>
+    </div>
+
+    <div class="relative h-64 w-full">
+        <canvas id="stockTrendChart"></canvas>
+    </div>
+</div>
+
 <!-- Grid Konten Bawah -->
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <!-- Tabel Peringatan Stok Menipis (2 Kolom) -->
@@ -124,3 +146,72 @@
         </div>
     </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const ctx = document.getElementById('stockTrendChart');
+    if (!ctx) return;
+
+    const trendData = <?= json_encode($monthlyTrend, JSON_THROW_ON_ERROR) ?>;
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: trendData.labels,
+            datasets: [
+                {
+                    label: 'Stok Masuk (Unit)',
+                    data: trendData.masuk,
+                    backgroundColor: '#10b981',
+                    borderRadius: 6,
+                    maxBarThickness: 32
+                },
+                {
+                    label: 'Stok Keluar (Unit)',
+                    data: trendData.keluar,
+                    backgroundColor: '#f59e0b',
+                    borderRadius: 6,
+                    maxBarThickness: 32
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                mode: 'index',
+                intersect: false
+            },
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                x: {
+                    grid: {
+                        display: false
+                    },
+                    ticks: {
+                        color: '#64748b',
+                        font: { size: 12 }
+                    }
+                },
+                y: {
+                    beginAtZero: true,
+                    border: { display: false },
+                    grid: {
+                        color: '#f1f5f9'
+                    },
+                    ticks: {
+                        precision: 0,
+                        color: '#64748b',
+                        font: { size: 12 }
+                    }
+                }
+            }
+        }
+    });
+});
+</script>

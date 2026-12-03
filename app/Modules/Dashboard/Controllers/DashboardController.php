@@ -18,11 +18,12 @@ final class DashboardController extends Controller
         $this->model = new DashboardModel();
     }
 
-    public function index(): void
+   public function index(): void
     {
         $this->view('Dashboard/index', [
             'title' => 'Ringkasan Inventaris',
             'stats' => $this->model->getSummaryStats(),
+            'monthlyTrend' => $this->model->getMonthlyTrend(6),
             'lowStockItems' => $this->model->getLowStockItems(10),
             'recentTransactions' => $this->model->getRecentTransactions(5),
         ]);

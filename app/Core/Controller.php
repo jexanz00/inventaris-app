@@ -23,8 +23,7 @@ abstract class Controller
     {
         $token = $_POST['_token'] ?? null;
         if (!Csrf::verify(is_string($token) ? $token : null)) {
-            http_response_code(419);
-            exit('419 - Sesi kedaluwarsa atau token keamanan tidak valid.');
+           ErrorHandler::abort(419);
         }
     }
 

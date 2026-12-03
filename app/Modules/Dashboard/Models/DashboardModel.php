@@ -80,4 +80,58 @@ final class DashboardModel
 
         return $stmt->fetchAll();
     }
+
+    public function getMonthlyTrend(int $months = 6): array
+    {
+        $months = max(1, min(12, $months));
+        $startDate = date('Y-m-01', strtotime('-' . ($months - 1) . ' months'));
+
+        $stmt = $this->db->prepare(
+            'SELECT 
+                DATE_FORMAT(tanggal_transaksi, "%Y-%m") AS periode,
+                COALESCE(SUM(CASE WHEN tipe = "masuk" THEN jumlah ELSE 0 END), 0) AS total_masuk,
+                COALESCE(SUM(CASE WHEN tipe = "keluar" THEN jumlah ELSE 0 END), 0) AS total_keluar
+             FROM transaksi_stok
+             WHERE tanggal_transaksi >= :start_date
+             GROUP BY DATE_FORMAT(tanggal_transaksi, "%Y-%m")
+             ORDER BY periode ASC'
+        );
+        $stmt->execute(['start_date' => $startDate . ' 00:00:00']);
+        $rows = $stmt->fetchAll();
+
+        $indexed = [];
+        foreach ($rows as $row) {
+            $indexed[$row['periode']] = [
+                'masuk' => (int) $row['total_masuk'],
+                'keluar' => (int) $row['total_keluar'],
+            ];
+        }
+
+        $namaBulan = [
+            '01' => 'Jan', '02' => 'Feb', '03' => 'Mar', '04' => 'Apr',
+            '05' => 'Mei', '06' => 'Jun', '07' => 'Jul', '08' => 'Agu',
+            '09' => 'Sep', '10' => 'Okt', '11' => 'Nov', '12' => 'Des',
+        ];
+
+        $labels = [];
+        $dataMasuk = [];
+        $dataKeluar = [];
+
+        for ($i = $months - 1; $i >= 0; $i--) {
+            $timestamp = strtotime("-{$i} months");
+            $ym = date('Y-m', $timestamp);
+            $m = date('m', $timestamp);
+            $y = date('Y', $timestamp);
+
+            $labels[] = $namaBulan[$m] . ' ' . $y;
+            $dataMasuk[] = $indexed[$ym]['masuk'] ?? 0;
+            $dataKeluar[] = $indexed[$ym]['keluar'] ?? 0;
+        }
+
+        return [
+            'labels' => $labels,
+            'masuk' => $dataMasuk,
+            'keluar' => $dataKeluar,
+        ];
+    }
 }

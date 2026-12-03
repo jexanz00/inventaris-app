@@ -58,8 +58,7 @@ final class Auth
     {
         self::requireAuth();
         if (!self::hasRole(...$roles)) {
-            http_response_code(403);
-            exit('403 - Akses Ditolak. Role Anda tidak memiliki izin untuk halaman ini.');
+           ErrorHandler::abort(403);
         }
     }
 
