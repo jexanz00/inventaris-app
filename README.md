@@ -93,8 +93,8 @@ Arahkan *Document Root* web server (Apache/Nginx/Laragon) ke folder `public/`, l
 
 Setelah mengimpor `database/schema.sql`, gunakan kredensial bawaan berikut untuk masuk pertama kali:
 
-| Role | Email / Username | Password | Hak Akses |
+| Role | Username | Password | Hak Akses |
 | :--- | :--- | :--- | :--- |
-| **Superadmin** | `superadmin@example.com` | `Password123!` | Akses penuh + Manajemen User & Backup DB |
-| **Admin** | `admin@example.com` | `Password123!` | Kelola Barang, Kategori, Opname & Laporan |
-| **User (Staff)** | `staff@example.com` | `Password123!` | Monitoring stok & Transaksi masuk/keluar |
+| **Superadmin** | `superadmin` | `Password123!` | Akses penuh + Manajemen User & Backup DB |
+| **Admin** | `admin` | `Password123!` | Kelola Barang, Kategori, Opname & Laporan |
+| **User (Staff)** | `staff` | `Password123!` | Monitoring stok & Transaksi masuk/keluar |
