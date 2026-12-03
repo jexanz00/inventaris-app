@@ -16,7 +16,31 @@ final class BarangModel
         $this->db = Database::getConnection();
     }
 
-    public function getAll(string $search = '', ?int $kategoriId = null): array
+   public function countAll(string $search = '', ?int $kategoriId = null): int
+    {
+        $sql = 'SELECT COUNT(b.id) FROM barang b WHERE 1=1';
+        $params = [];
+
+        if ($search !== '') {
+            $sql .= ' AND (b.kode_barang LIKE :search_kode OR b.nama_barang LIKE :search_nama OR b.lokasi_rak LIKE :search_rak)';
+            $keyword = '%' . $search . '%';
+            $params['search_kode'] = $keyword;
+            $params['search_nama'] = $keyword;
+            $params['search_rak'] = $keyword;
+        }
+
+        if ($kategoriId !== null && $kategoriId > 0) {
+            $sql .= ' AND b.kategori_id = :kategori_id';
+            $params['kategori_id'] = $kategoriId;
+        }
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
+
+        return (int) $stmt->fetchColumn();
+    }
+
+    public function getAll(string $search = '', ?int $kategoriId = null, int $limit = 15, int $offset = 0): array
     {
         $sql = 'SELECT b.*, k.nama_kategori, k.kode_kategori, u.nama_lengkap AS pembuat
                 FROM barang b
@@ -38,10 +62,15 @@ final class BarangModel
             $params['kategori_id'] = $kategoriId;
         }
 
-        $sql .= ' ORDER BY b.created_at DESC, b.id DESC';
+        $sql .= ' ORDER BY b.created_at DESC, b.id DESC LIMIT :limit OFFSET :offset';
 
         $stmt = $this->db->prepare($sql);
-        $stmt->execute($params);
+        foreach ($params as $key => $val) {
+            $stmt->bindValue(':' . $key, $val);
+        }
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+        $stmt->execute();
 
         return $stmt->fetchAll();
     }

@@ -119,4 +119,6 @@
             </tbody>
         </table>
     </div>
+
+    <?= $paginator->render(['q' => $search, 'kategori' => $selectedKategori]) ?>
 </div>

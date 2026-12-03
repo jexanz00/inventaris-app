@@ -114,4 +114,6 @@
             </tbody>
         </table>
     </div>
+
+    <?= $paginator->render(['q' => $search, 'tipe' => $selectedTipe]) ?>
 </div>

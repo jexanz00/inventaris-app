@@ -18,7 +18,34 @@ final class TransaksiModel
         $this->db = Database::getConnection();
     }
 
-    public function getAll(string $search = '', string $tipe = ''): array
+    public function countAll(string $search = '', string $tipe = ''): int
+    {
+        $sql = 'SELECT COUNT(t.id)
+                FROM transaksi_stok t
+                INNER JOIN barang b ON t.barang_id = b.id
+                WHERE 1=1';
+        $params = [];
+
+        if ($search !== '') {
+            $sql .= ' AND (t.kode_transaksi LIKE :search_trx OR b.kode_barang LIKE :search_kode OR b.nama_barang LIKE :search_nama)';
+            $keyword = '%' . $search . '%';
+            $params['search_trx'] = $keyword;
+            $params['search_kode'] = $keyword;
+            $params['search_nama'] = $keyword;
+        }
+
+        if (in_array($tipe, ['masuk', 'keluar'], true)) {
+            $sql .= ' AND t.tipe = :tipe';
+            $params['tipe'] = $tipe;
+        }
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
+
+        return (int) $stmt->fetchColumn();
+    }
+
+    public function getAll(string $search = '', string $tipe = '', int $limit = 15, int $offset = 0): array
     {
         $sql = 'SELECT t.*, b.kode_barang, b.nama_barang, b.satuan, u.nama_lengkap AS operator
                 FROM transaksi_stok t
@@ -40,10 +67,15 @@ final class TransaksiModel
             $params['tipe'] = $tipe;
         }
 
-        $sql .= ' ORDER BY t.tanggal_transaksi DESC, t.id DESC';
+        $sql .= ' ORDER BY t.tanggal_transaksi DESC, t.id DESC LIMIT :limit OFFSET :offset';
 
         $stmt = $this->db->prepare($sql);
-        $stmt->execute($params);
+        foreach ($params as $key => $val) {
+            $stmt->bindValue(':' . $key, $val);
+        }
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+        $stmt->execute();
 
         return $stmt->fetchAll();
     }

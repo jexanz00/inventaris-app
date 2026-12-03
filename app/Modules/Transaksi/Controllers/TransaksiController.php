@@ -25,10 +25,15 @@ final class TransaksiController extends Controller
     {
         $search = trim((string) ($_GET['q'] ?? ''));
         $tipe = trim((string) ($_GET['tipe'] ?? ''));
+        $page = max(1, (int) ($_GET['page'] ?? 1));
+
+        $totalItems = $this->model->countAll($search, $tipe);
+        $paginator = new \App\Core\Paginator($totalItems, 15, $page);
 
         $this->view('Transaksi/index', [
             'title' => 'Riwayat Transaksi Stok',
-            'items' => $this->model->getAll($search, $tipe),
+            'items' => $this->model->getAll($search, $tipe, $paginator->perPage, $paginator->offset),
+            'paginator' => $paginator,
             'search' => $search,
             'selectedTipe' => $tipe,
             'success' => Session::flash('success'),

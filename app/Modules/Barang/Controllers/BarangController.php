@@ -23,11 +23,16 @@ final class BarangController extends Controller
     {
         $search = trim((string) ($_GET['q'] ?? ''));
         $kategoriId = isset($_GET['kategori']) && $_GET['kategori'] !== '' ? (int) $_GET['kategori'] : null;
+        $page = max(1, (int) ($_GET['page'] ?? 1));
+
+        $totalItems = $this->model->countAll($search, $kategoriId);
+        $paginator = new \App\Core\Paginator($totalItems, 15, $page);
 
         $this->view('Barang/index', [
             'title' => 'Data Master Barang',
-            'items' => $this->model->getAll($search, $kategoriId),
+            'items' => $this->model->getAll($search, $kategoriId, $paginator->perPage, $paginator->offset),
             'kategoris' => $this->model->getAllKategori(),
+            'paginator' => $paginator,
             'search' => $search,
             'selectedKategori' => $kategoriId,
             'success' => Session::flash('success'),
