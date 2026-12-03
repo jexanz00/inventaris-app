@@ -38,10 +38,21 @@
             <?php endif; ?>
         </form>
 
-        <a href="<?= App::BASE_URL ?>/users/create"
-            class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition shrink-0">
-            + Tambah Pengguna
-        </a>
+       <div class="flex items-center gap-2.5 shrink-0">
+            <form action="<?= App::BASE_URL ?>/users/backup-sql" method="POST"
+                onsubmit="return confirm('Unduh seluruh backup database SQL sekarang?');">
+                <?= Csrf::field() ?>
+                <button type="submit"
+                    class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition cursor-pointer">
+                    Backup SQL
+                </button>
+            </form>
+
+            <a href="<?= App::BASE_URL ?>/users/create"
+                class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">
+                + Tambah Pengguna
+            </a>
+        </div>
     </div>
 
     <!-- Tabel Daftar Pengguna -->

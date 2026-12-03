@@ -14,6 +14,7 @@ use App\Modules\Transaksi\Controllers\TransaksiController;
 use App\Modules\Laporan\Controllers\LaporanController;
 use App\Modules\Users\Controllers\UserController;
 use App\Modules\Profile\Controllers\ProfileController;
+use App\Modules\Users\Controllers\BackupController;
 
 Session::start();
 
@@ -78,5 +79,8 @@ $router->post('/transaksi/opname/store', [TransaksiController::class, 'storeOpna
 $router->get('/barang/import', [BarangController::class, 'import']);
 $router->get('/barang/import/template', [BarangController::class, 'downloadTemplate']);
 $router->post('/barang/import', [BarangController::class, 'processImport']);
+
+// Route Backup Database SQL (Superadmin Only)
+$router->post('/users/backup-sql', [BackupController::class, 'downloadSql']);
 
 $router->dispatch($_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);
