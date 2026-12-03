@@ -95,6 +95,6 @@ Setelah mengimpor `database/schema.sql`, gunakan kredensial bawaan berikut untuk
 
 | Role | Email / Username | Password | Hak Akses |
 | :--- | :--- | :--- | :--- |
-| **Superadmin** | `superadmin@example.com` | `password123` | Akses penuh + Manajemen User & Backup DB |
-| **Admin** | `admin@example.com` | `password123` | Kelola Barang, Kategori, Opname & Laporan |
-| **User (Staff)** | `staff@example.com` | `password123` | Monitoring stok & Transaksi masuk/keluar |
+| **Superadmin** | `superadmin@example.com` | `Password123!` | Akses penuh + Manajemen User & Backup DB |
+| **Admin** | `admin@example.com` | `Password123!` | Kelola Barang, Kategori, Opname & Laporan |
+| **User (Staff)** | `staff@example.com` | `Password123!` | Monitoring stok & Transaksi masuk/keluar |
