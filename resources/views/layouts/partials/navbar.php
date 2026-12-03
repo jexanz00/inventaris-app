@@ -11,12 +11,14 @@
     </div>
 
     <div class="flex items-center gap-4">
-        <div class="text-right hidden sm:block">
-            <p class="text-sm font-medium text-slate-800"><?= View::escape($currentUser['nama_lengkap'] ?? 'Guest') ?></p>
+        <a href="<?= App::BASE_URL ?>/profile" title="Pengaturan Profil" class="text-right hidden sm:block group">
+            <p class="text-sm font-medium text-slate-800 group-hover:text-indigo-600 transition">
+                <?= View::escape($currentUser['nama_lengkap'] ?? 'Guest') ?>
+            </p>
             <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">
                 <?= View::escape($currentUser['role'] ?? '') ?>
             </span>
-        </div>
+        </a>
         <form action="<?= App::BASE_URL ?>/logout" method="POST">
             <?= Csrf::field() ?>
             <button type="submit" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 transition cursor-pointer">

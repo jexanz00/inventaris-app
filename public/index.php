@@ -13,6 +13,7 @@ use App\Modules\Kategori\Controllers\KategoriController;
 use App\Modules\Transaksi\Controllers\TransaksiController;
 use App\Modules\Laporan\Controllers\LaporanController;
 use App\Modules\Users\Controllers\UserController;
+use App\Modules\Profile\Controllers\ProfileController;
 
 Session::start();
 
@@ -63,5 +64,10 @@ $router->post('/users/store', [UserController::class, 'store']);
 $router->get('/users/edit/{id}', [UserController::class, 'edit']);
 $router->post('/users/update/{id}', [UserController::class, 'update']);
 $router->post('/users/toggle-status/{id}', [UserController::class, 'toggleStatus']);
+
+// Routes Profil
+$router->get('/profile', [ProfileController::class, 'index']);
+$router->post('/profile/update', [ProfileController::class, 'updateProfile']);
+$router->post('/profile/password', [ProfileController::class, 'updatePassword']);
 
 $router->dispatch($_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);
